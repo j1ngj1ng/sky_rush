@@ -7,6 +7,7 @@ SKY RUSH  -  파이썬 점프맵(오비) 게임  (Pygame 2D 플랫폼 - 웹/데�
 import asyncio
 import json
 import math
+import os
 import random
 
 import pygame
@@ -405,16 +406,19 @@ async def main():
     pygame.display.set_caption(GAME_TITLE)
     clock = pygame.time.Clock()
 
-    # 한글 폰트 탐색 (웹 브라우저 환경에서는 None이 되어 자동으로 깔끔한 영문 UI 출력)
-    kfont = pygame.font.match_font("malgungothic,applegothic,nanumgothic,notosanscjkkr,notosanskr")
-    korean = kfont is not None
-    big = pygame.font.Font(kfont, 56)
-    mid = pygame.font.Font(kfont, 30)
-    title_font = pygame.font.Font(kfont, 78)
+    # 저장소에 올린 font.ttf를 먼저 찾고, 없으면 PC 기본 한글 폰트 탐색
+    font_path = "font.ttf" if os.path.exists("NanumSquareRoundR.ttf") else pygame.font.match_font(
+        "malgungothic,applegothic,nanumgothic,notosanscjkkr,notosanskr"
+    )
+    korean = font_path is not None
+
+    big = pygame.font.Font(font_path, 56)
+    mid = pygame.font.Font(font_path, 30)
+    title_font = pygame.font.Font(font_path, 78)
     title_font.set_bold(True)
-    btn_font = pygame.font.Font(kfont, 28)
+    btn_font = pygame.font.Font(font_path, 28)
     btn_font.set_bold(True)
-    small = pygame.font.Font(kfont, 22)
+    small = pygame.font.Font(font_path, 22)
 
     def tr(ko, en):
         return ko if korean else en
